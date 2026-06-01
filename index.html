@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seikh Imran — AI Product Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0e0e0e;
+      --surface:   #161616;
+      --border:    #2a2a2a;
+      --text:      #e8e2d9;
+      --muted:     #6b6560;
+      --accent:    #c8963e;
+      --accent-lt: #e8b86d;
+      --white:     #f5f0ea;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 3rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(14,14,14,0.92);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      gap: 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-left { max-width: 580px; }
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 2.2rem;
+      line-height: 1.5;
+    }
+    .hero-body {
+      font-size: 0.95rem;
+      color: #a09a94;
+      max-width: 460px;
+      line-height: 1.85;
+      margin-bottom: 2.8rem;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-lt); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-row:first-child { border-top: 1px solid var(--border); }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: right;
+      max-width: 160px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      padding: 5rem 3rem 3rem;
+      display: flex;
+      align-items: baseline;
+      gap: 2rem;
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    /* ── PROJECTS ── */
+    #projects { border-bottom: 1px solid var(--border); }
+    .projects-grid {
+      padding: 0 3rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+    .project-card {
+      background: var(--bg);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+    .project-card:hover { background: var(--surface); }
+    .project-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 3rem; right: 3rem;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .project-card:hover::after { transform: scaleX(1); }
+    .project-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--border);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.6rem;
+    }
+    .project-status {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.15rem 0.5rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+    .project-subtitle {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.4rem;
+    }
+    .project-desc {
+      font-size: 0.88rem;
+      color: #8a8480;
+      line-height: 1.85;
+      margin-bottom: 1.8rem;
+    }
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.6rem;
+    }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      letter-spacing: 0.06em;
+    }
+    .project-metrics {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.8rem;
+    }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .metric-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .metric-key {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .project-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+    .project-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { border-bottom: 1px solid var(--border); }
+    .experience-list {
+      padding: 0 3rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-meta { padding-top: 0.2rem; }
+    .exp-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .exp-company {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .exp-market {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+    .exp-context {
+      font-size: 0.88rem;
+      color: #8a8480;
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+    .exp-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .exp-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+      color: #8a8480;
+      line-height: 1.7;
+    }
+    .exp-highlight::before {
+      content: '—';
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    /* ── PM WORK ── */
+    #pmwork { border-bottom: 1px solid var(--border); }
+    .prd-grid {
+      padding: 0 3rem 5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .prd-card {
+      background: var(--bg);
+      padding: 2.2rem;
+      transition: background 0.25s;
+    }
+    .prd-card:hover { background: var(--surface); }
+    .prd-company {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .prd-scope {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .prd-desc {
+      font-size: 0.83rem;
+      color: #8a8480;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .prd-framework {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { border-bottom: 1px solid var(--border); }
+    .skills-grid {
+      padding: 0 3rem 5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .skill-group {
+      background: var(--bg);
+      padding: 2.5rem;
+    }
+    .skill-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .skill-item {
+      font-size: 0.85rem;
+      color: #8a8480;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .skill-item::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 7rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .contact-statement {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+    }
+    .contact-statement em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.6rem;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-link:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .contact-link-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .contact-link-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Hero items animate on load */
+    .hero-tag   { animation: fadeUp 0.7s 0.1s both; }
+    .hero-name  { animation: fadeUp 0.7s 0.25s both; }
+    .hero-headline { animation: fadeUp 0.7s 0.4s both; }
+    .hero-body  { animation: fadeUp 0.7s 0.5s both; }
+    .hero-ctas  { animation: fadeUp 0.7s 0.6s both; }
+    .hero-right { animation: fadeUp 0.7s 0.45s both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .prd-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      nav { padding: 1.2rem 1.5rem; }
+      #hero, .section-header, .projects-grid,
+      .experience-list, .prd-grid, .skills-grid,
+      #contact, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <span class="nav-logo">SI/Portfolio</span>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#pmwork">PM Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-tag">AI Product Builder · HCM SaaS · Open to Roles</p>
+      <h1 class="hero-name">Seikh<br><em>Imran</em></h1>
+      <p class="hero-headline">I ship AI products. I don't wait to be told what to build next.</p>
+      <p class="hero-body">
+        2 years delivering enterprise SaaS implementations at ADP across UK, Ireland & Australia. Shipped two production AI products independently — FintLer and Intentio Stylist AI. Pursuing AI PM Certification (Product Space, Apr 2026). Hyderabad-based, open to Bangalore and remote.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://github.com/seikhimranul-arch" target="_blank" class="btn-primary">View GitHub →</a>
+        <a href="https://linkedin.com/in/seikh-imran-market-maven" target="_blank" class="btn-ghost">LinkedIn</a>
+        <a href="mailto:seikhimranulminhaj@gmail.com" class="btn-ghost">Email Me</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-row">
+        <span class="stat-number">7+</span>
+        <span class="stat-label">Enterprise SaaS go-lives delivered</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-number">2</span>
+        <span class="stat-label">AI products shipped to production</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Years at ADP — UK, Ireland, Australia</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-number">5+</span>
+        <span class="stat-label">Structured PRDs across fintech, mobility, edtech</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-label">01 / Shipped</span>
+      <h2 class="section-title">AI Products<br><em>Built & Live</em></h2>
+    </div>
+    <div class="projects-grid">
+
+      <!-- FintLer -->
+      <div class="project-card reveal">
+        <p class="project-number">001</p>
+        <span class="project-status">Shipped · Production</span>
+        <h3 class="project-title">FintLer</h3>
+        <p class="project-subtitle">AI Financial Clarity Engine</p>
+        <p class="project-desc">
+          Indian millennials lose financial visibility to the "Rs 200 economy" — UPI micro-transactions that bleed budgets invisibly. FintLer silently parses Gmail bank alerts, routes them through a Gemini AI pipeline, and surfaces clear spending insights without requiring any manual input.
+          <br><br>
+          Designed around a single principle: if AI makes users work harder, UX has failed.
+        </p>
+        <div class="project-stack">
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">Gemini AI</span>
+          <span class="tag">Gmail OAuth</span>
+          <span class="tag">Edge Functions</span>
+          <span class="tag">PostgreSQL + RLS</span>
+          <span class="tag">Netlify</span>
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><span class="metric-val">&gt;60%</span><span class="metric-key">Activation Target</span></div>
+          <div class="metric"><span class="metric-val">&gt;35%</span><span class="metric-key">D7 Retention</span></div>
+          <div class="metric"><span class="metric-val">&gt;22%</span><span class="metric-key">D30 Retention</span></div>
+        </div>
+        <a href="https://github.com/seikhimranul-arch/Product-Sprint-2" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <!-- Intentio -->
+      <div class="project-card reveal reveal-delay-1">
+        <p class="project-number">002</p>
+        <span class="project-status">Shipped · Production</span>
+        <h3 class="project-title">Intentio</h3>
+        <p class="project-subtitle">AI Personal Style Discovery</p>
+        <p class="project-desc">
+          People who want AI style guidance face a paradox: to use AI well, you need to know how to prompt it. Most don't. Intentio removes that barrier — a guided quiz flow surfaces a user's personal style archetype without requiring any prompt engineering knowledge.
+          <br><br>
+          The same frictionless principle as FintLer: the product does the work, not the user.
+        </p>
+        <div class="project-stack">
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Quiz Flow UX</span>
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><span class="metric-val">Solo</span><span class="metric-key">Sole Contributor</span></div>
+          <div class="metric"><span class="metric-val">0→1</span><span class="metric-key">Concept to Deployed</span></div>
+          <div class="metric"><span class="metric-val">Live</span><span class="metric-key">Production</span></div>
+        </div>
+        <a href="https://github.com/seikhimranul-arch/intentio-stylist-ai" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <!-- PM Portfolio -->
+      <div class="project-card wide reveal reveal-delay-2">
+        <p class="project-number">003</p>
+        <span class="project-status">Active · Product Space AI PM Fellowship · Cert: Apr 2026</span>
+        <h3 class="project-title">PM Sprint Portfolio</h3>
+        <p class="project-subtitle">Structured PRDs across fintech, mobility, edtech — Product Space Cohort PSCERT-E115G29390</p>
+        <p class="project-desc" style="max-width:680px;">
+          Wrote structured PRDs for Zomato (restaurant discovery), Uber (safety UX redesign), and Coursera (learner engagement). Designed PortfolioPath (AI investment navigator) and Slack Threads AI Digest. Applied RICE, MoSCoW, Opportunity Solution Trees, and Jobs-to-be-Done across all assignments.
+        </p>
+        <div class="project-stack">
+          <span class="tag">PRD Writing</span>
+          <span class="tag">JTBD</span>
+          <span class="tag">RICE Prioritisation</span>
+          <span class="tag">MoSCoW</span>
+          <span class="tag">Opportunity Solution Trees</span>
+          <span class="tag">Competitive Analysis</span>
+          <span class="tag">Go-to-Market</span>
+          <span class="tag">Success Metrics</span>
+        </div>
+        <a href="https://github.com/seikhimranul-arch/Product-Sprint" target="_blank" class="project-link" style="margin-top:0.5rem;display:inline-flex;">View PRD Portfolio →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header">
+      <span class="section-label">02 / Career</span>
+      <h2 class="section-title">2 Years at<br><em>ADP</em></h2>
+    </div>
+    <div class="experience-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <p class="exp-period">Sep 2025 — Present</p>
+          <p class="exp-company">ADP</p>
+          <p class="exp-market">Australia Enterprise</p>
+        </div>
+        <div>
+          <h3 class="exp-role">Lifion Developer IC<br>Implementation Operations</h3>
+          <p class="exp-context">
+            Coordinating end-to-end go-live readiness for Enterprise clients on Lifion, ADP's cloud HCM platform. Expanded scope from SMB delivery to multi-market enterprise complexity.
+          </p>
+          <div class="exp-highlights">
+            <p class="exp-highlight">Own end-to-end go-live readiness — coordinating across client, delivery, and operations teams to hit implementation milestones.</p>
+            <p class="exp-highlight">Translate enterprise requirements into actionable configurations aligned with Australian payroll regulations and business-specific workflows.</p>
+            <p class="exp-highlight">Apply user-centred thinking to onboarding: mapping user journeys, identifying drop-off points, designing flows that reduce post-go-live support tickets.</p>
+            <p class="exp-highlight">Collaborate directly with product and engineering to resolve blockers and maintain delivery quality.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal reveal-delay-1">
+        <div class="exp-meta">
+          <p class="exp-period">Jul 2024 — Sep 2025</p>
+          <p class="exp-company">ADP</p>
+          <p class="exp-market">UK & Ireland</p>
+        </div>
+        <div>
+          <h3 class="exp-role">Analyst &<br>Associate Functional Consultant</h3>
+          <p class="exp-context">
+            Led 7 fast-track SMB implementations from requirements to go-live. Delivered above-benchmark NPS across UK and Ireland markets.
+          </p>
+          <div class="exp-highlights">
+            <p class="exp-highlight">Conducted functional discovery sessions — translating client business workflows into acceptance criteria and configurations.</p>
+            <p class="exp-highlight">Owned all UAT cycles as final quality checkpoint: wrote test cases, caught regressions, signed off on production readiness.</p>
+            <p class="exp-highlight">Surfaced recurring product friction and documented structured insights to product and engineering teams.</p>
+            <p class="exp-highlight">Delivered technical documentation and end-user training, reducing post-implementation support queries.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PM WORK -->
+  <section id="pmwork">
+    <div class="section-header">
+      <span class="section-label">03 / PM Work</span>
+      <h2 class="section-title">Structured PRDs<br><em>& Case Studies</em></h2>
+    </div>
+    <div class="prd-grid">
+
+      <div class="prd-card reveal">
+        <h4 class="prd-company">Zomato</h4>
+        <p class="prd-scope">Restaurant Discovery · Fintech Payments</p>
+        <p class="prd-desc">Full PRD covering discovery friction in restaurant recommendations. JTBD analysis, problem statement, solution options, prioritisation framework, and phased roadmap.</p>
+        <div class="prd-framework">
+          <span class="tag">JTBD</span><span class="tag">OST</span><span class="tag">MoSCoW</span>
+        </div>
+      </div>
+
+      <div class="prd-card reveal reveal-delay-1">
+        <h4 class="prd-company">Uber</h4>
+        <p class="prd-scope">Safety UX Redesign · Consumer App</p>
+        <p class="prd-desc">Safety UX redesign PRD — competitive analysis across Ola, Lyft, Rapido. Identified 3 critical drop-off points in safety reporting flow and proposed redesign with success metrics.</p>
+        <div class="prd-framework">
+          <span class="tag">User Research</span><span class="tag">RICE</span><span class="tag">Safety UX</span>
+        </div>
+      </div>
+
+      <div class="prd-card reveal reveal-delay-2">
+        <h4 class="prd-company">Coursera</h4>
+        <p class="prd-scope">Learner Engagement · Edtech</p>
+        <p class="prd-desc">Learner engagement PRD targeting drop-off at week 3 of course completion. Persona development, competitive analysis against Udemy and LinkedIn Learning, feature prioritisation.</p>
+        <div class="prd-framework">
+          <span class="tag">Retention</span><span class="tag">D30 Metrics</span><span class="tag">JTBD</span>
+        </div>
+      </div>
+
+      <div class="prd-card reveal reveal-delay-1">
+        <h4 class="prd-company">PortfolioPath</h4>
+        <p class="prd-scope">AI Investment Navigator · Fintech</p>
+        <p class="prd-desc">0→1 AI-first investment navigator concept. Full product design with go-to-market strategy, competitive landscape analysis (Smallcase, Zerodha Varsity), and LLM-powered recommendation architecture.</p>
+        <div class="prd-framework">
+          <span class="tag">0→1</span><span class="tag">AI-First</span><span class="tag">GTM Strategy</span>
+        </div>
+      </div>
+
+      <div class="prd-card reveal reveal-delay-2">
+        <h4 class="prd-company">Slack AI Digest</h4>
+        <p class="prd-scope">Async Communication · Productivity</p>
+        <p class="prd-desc">AI-powered Slack thread summarisation product — full feature concept with LLM evaluation framework, latency considerations, and async-first workflow design.</p>
+        <div class="prd-framework">
+          <span class="tag">LLM</span><span class="tag">Async UX</span><span class="tag">B2B SaaS</span>
+        </div>
+      </div>
+
+      <div class="prd-card reveal reveal-delay-3">
+        <h4 class="prd-company">FintLer</h4>
+        <p class="prd-scope">AI Financial Clarity · Fintech · Shipped</p>
+        <p class="prd-desc">Competitive PRD — validated against Jupiter Money, Axio/Walnut, MoneyView. Full PRD from discovery through go-to-market. Not theoretical: this product is live.</p>
+        <div class="prd-framework">
+          <span class="tag">Competitive PRD</span><span class="tag">Shipped</span><span class="tag">Full Lifecycle</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-label">04 / Toolkit</span>
+      <h2 class="section-title">Skills &<br><em>Tools</em></h2>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Product Management</p>
+        <div class="skill-list">
+          <span class="skill-item">PRD Writing & User Stories</span>
+          <span class="skill-item">Feature Prioritisation (RICE, MoSCoW)</span>
+          <span class="skill-item">Product Discovery & Research</span>
+          <span class="skill-item">Go-to-Market Strategy</span>
+          <span class="skill-item">OKR / KPI Definition</span>
+          <span class="skill-item">UAT & Quality Sign-off</span>
+          <span class="skill-item">Stakeholder Management</span>
+          <span class="skill-item">Competitive Analysis</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-1">
+        <p class="skill-group-title">AI & LLM Tools</p>
+        <div class="skill-list">
+          <span class="skill-item">Claude API</span>
+          <span class="skill-item">Gemini AI</span>
+          <span class="skill-item">Prompt Engineering</span>
+          <span class="skill-item">LLM Evaluation & Selection</span>
+          <span class="skill-item">AI Agent Design</span>
+          <span class="skill-item">n8n Workflow Automation</span>
+          <span class="skill-item">Lovable · Cursor</span>
+          <span class="skill-item">RAG Architecture (conceptual)</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-2">
+        <p class="skill-group-title">Technical & Build</p>
+        <div class="skill-list">
+          <span class="skill-item">TypeScript · React</span>
+          <span class="skill-item">Supabase (PostgreSQL + RLS)</span>
+          <span class="skill-item">Gmail OAuth & API Integration</span>
+          <span class="skill-item">Edge Functions</span>
+          <span class="skill-item">REST APIs · SQL (basic)</span>
+          <span class="skill-item">Netlify Deployment</span>
+          <span class="skill-item">GitHub</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Design & UX</p>
+        <div class="skill-list">
+          <span class="skill-item">Figma (wireframing & prototyping)</span>
+          <span class="skill-item">Pixel-perfect UI/UX obsession</span>
+          <span class="skill-item">Spacing · Typography · Interaction</span>
+          <span class="skill-item">Frictionless design systems</span>
+          <span class="skill-item">User flow design</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-1">
+        <p class="skill-group-title">Domain Knowledge</p>
+        <div class="skill-list">
+          <span class="skill-item">HCM & Payroll Systems (Lifion/ADP)</span>
+          <span class="skill-item">HMRC Payroll Compliance</span>
+          <span class="skill-item">Australian Payroll Regulation</span>
+          <span class="skill-item">Enterprise SaaS Implementation</span>
+          <span class="skill-item">HRIS Configuration</span>
+          <span class="skill-item">UK & APAC Regulatory Frameworks</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-2">
+        <p class="skill-group-title">Collaboration & Delivery</p>
+        <div class="skill-list">
+          <span class="skill-item">Notion · Linear · JIRA</span>
+          <span class="skill-item">Agile & Sprint Planning</span>
+          <span class="skill-item">Cross-functional delivery</span>
+          <span class="skill-item">Technical documentation</span>
+          <span class="skill-item">Amplitude / Mixpanel (conceptual)</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div>
+      <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1.2rem;">05 / Contact</p>
+      <h2 class="contact-statement">
+        Let's build something<br>people didn't know<br><em>they needed.</em>
+      </h2>
+      <p style="margin-top:1.5rem;font-size:0.88rem;color:var(--muted);max-width:380px;line-height:1.8;">
+        Open to APM, AI PM intern, and product associate roles. Hyderabad-based, flexible on Bangalore and remote. Immediate availability.
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:seikhimranulminhaj@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-val">seikhimranulminhaj@gmail.com →</span>
+      </a>
+      <a href="https://linkedin.com/in/seikh-imran-market-maven" target="_blank" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-val">seikh-imran-market-maven →</span>
+      </a>
+      <a href="https://github.com/seikhimranul-arch" target="_blank" class="contact-link">
+        <span class="contact-link-label">GitHub</span>
+        <span class="contact-link-val">seikhimranul-arch →</span>
+      </a>
+      <a href="tel:+917008044210" class="contact-link">
+        <span class="contact-link-label">Phone</span>
+        <span class="contact-link-val">+91 7008 044 210 →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Seikh Imran Ul Minhaj — AI PM Portfolio</p>
+    <p>Hyderabad, India · 2026</p>
+  </footer>
+
+  <script>
+    // Sticky nav
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
