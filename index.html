@@ -526,7 +526,7 @@
     align-items: start;
   }
   .about-avatar-card {
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 4;
     border-radius: var(--radius-lg);
     background: var(--bg-elevated);
     border: 1px solid var(--border);
@@ -536,13 +536,17 @@
     justify-content: center;
     position: relative;
     overflow: hidden;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
-  .avatar-text {
-    font-size: 56px;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: -0.04em;
+  .profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .about-avatar-card:hover .profile-photo {
+    transform: scale(1.05);
   }
   .avatar-subtitle {
     font-family: var(--mono);
@@ -1282,8 +1286,8 @@
     <h2>At the Intersection of SaaS Implementation &amp; AI Engineering</h2>
   </div>
   <div class="about-grid reveal">
-    <div class="about-avatar-card" style="padding: 0; overflow: hidden; border: 1px solid var(--border);">
-      <img src="profile.jpg" alt="Seikh Imran Ul Minhaj" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s var(--ease-out);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+    <div class="about-avatar-card">
+      <img src="profile.jpg" alt="Seikh Imran Ul Minhaj" class="profile-photo" />
     </div>
     <div class="about-copy">
       <p>I am a <strong>SaaS Implementation Specialist &amp; AI Product Manager</strong> with over 2+ years of experience at <strong>ADP</strong> &mdash; specializing in end-to-end platform implementation, enterprise system configuration, client onboarding, and complex multi-country payroll processing across the <strong>UK, Ireland, and Australia</strong>.</p>
