@@ -4,415 +4,392 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seikh Imran Ul Minhaj — Implementation Specialist & AI Product Manager</title>
+<meta name="description" content="SaaS Implementation Specialist & AI Product Manager with 2+ years at ADP. Building enterprise HRIS systems and shipping independent AI products.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* ═══════════════════════════════════════════════════════
+     TASTE-SKILL DESIGN SYSTEM
+     Palette: Zinc foundation + single Emerald accent
+     Typography: Outfit (display) + system sans (body) + JetBrains Mono (data)
+     Variance: 7  |  Motion: 6  |  Density: 4
+     ═══════════════════════════════════════════════════════ */
+
   :root {
-    --bg-dark: #070A12;
-    --bg-card: rgba(16, 22, 36, 0.75);
-    --bg-card-hover: rgba(26, 35, 56, 0.88);
-    --border-color: rgba(255, 255, 255, 0.08);
-    --border-highlight: rgba(59, 130, 246, 0.45);
-    
-    --primary: #3B82F6;
-    --primary-glow: rgba(59, 130, 246, 0.25);
-    --secondary: #06B6D4;
-    --tertiary: #10B981;
-    --purple: #8B5CF6;
-    --amber: #F59E0B;
-    
-    --text-main: #F1F5F9;
-    --text-muted: #94A3B8;
-    --text-dim: #64748B;
-    
-    --radius-lg: 24px;
-    --radius-md: 16px;
+    --bg:          #09090b;
+    --bg-elevated: #18181b;
+    --bg-surface:  #1c1c1f;
+    --bg-hover:    #27272a;
+
+    --border:      rgba(255, 255, 255, 0.06);
+    --border-hover:rgba(255, 255, 255, 0.12);
+
+    --accent:      #10b981;
+    --accent-dim:  rgba(16, 185, 129, 0.12);
+    --accent-glow: rgba(16, 185, 129, 0.08);
+
+    --text-primary:  #fafafa;
+    --text-secondary:#a1a1aa;
+    --text-tertiary: #71717a;
+
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Outfit', system-ui, -apple-system, sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
     --radius-full: 9999px;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  
+
   body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: var(--bg-dark);
-    color: var(--text-main);
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text-primary);
     overflow-x: hidden;
     line-height: 1.6;
-    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Ambient Mesh Background */
-  .ambient-bg {
-    position: fixed;
-    top: 0; left: 0; width: 100vw; height: 100vh;
-    pointer-events: none;
-    z-index: -1;
-    overflow: hidden;
-  }
-  .glow-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.22;
-    animation: floatOrb 20s infinite alternate ease-in-out;
-  }
-  .orb-1 { width: 550px; height: 550px; background: var(--primary); top: -120px; left: -120px; }
-  .orb-2 { width: 480px; height: 480px; background: var(--purple); top: 35%; right: -120px; animation-delay: -5s; }
-  .orb-3 { width: 450px; height: 450px; background: var(--secondary); bottom: -120px; left: 25%; animation-delay: -10s; }
-
-  @keyframes floatOrb {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(60px, 40px) scale(1.08); }
-    100% { transform: translate(-40px, 80px) scale(0.95); }
-  }
-
-  ::selection { background: var(--primary); color: #fff; }
+  ::selection { background: var(--accent); color: var(--bg); }
   a { text-decoration: none; color: inherit; }
 
+  /* ── Grain Overlay (fixed, no-repaint) ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* ── Reveal Animation ── */
   .reveal {
     opacity: 0;
-    transform: translateY(35px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(28px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
   }
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* GLASS NAVBAR */
+  /* ── Container ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ═══════════════════════════════════════
+     NAVIGATION — Floating Capsule
+     ═══════════════════════════════════════ */
   nav {
     position: fixed;
-    top: 20px;
+    top: 16px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    background: rgba(13, 19, 33, 0.82);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border-color);
+    background: rgba(9, 9, 11, 0.85);
+    backdrop-filter: blur(24px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 8px 14px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    cursor: pointer;
+    gap: 10px;
+    padding: 6px 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
   }
   nav:hover {
-    border-color: rgba(59, 130, 246, 0.45);
-    box-shadow: 0 16px 45px rgba(59, 130, 246, 0.2), inset 0 1px 0 rgba(255,255,255,0.15);
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
   .nav-avatar {
-    width: 36px;
-    height: 36px;
+    width: 32px; height: 32px;
     border-radius: 50%;
     flex-shrink: 0;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: var(--accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-weight: 800;
-    font-size: 13px;
-    font-family: 'Outfit', sans-serif;
-    box-shadow: 0 0 12px var(--primary-glow);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: -0.02em;
   }
   .nav-name {
-    font-family: 'Outfit', sans-serif;
     font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.3px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
     white-space: nowrap;
-    color: #fff;
+    color: var(--text-primary);
+  }
+  .nav-divider {
+    width: 1px; height: 16px;
+    background: var(--border);
+    margin: 0 2px;
   }
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     max-width: 0;
     overflow: hidden;
     opacity: 0;
-    transition: max-width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    transition: max-width 0.45s var(--ease-spring), opacity 0.3s ease;
   }
   nav.open .nav-links, nav:hover .nav-links {
     max-width: 600px;
     opacity: 1;
-    margin-left: 6px;
-  }
-  .nav-divider {
-    width: 1px;
-    height: 18px;
-    background: var(--border-color);
-    margin: 0 4px;
+    margin-left: 4px;
   }
   .nav-link {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--text-muted);
-    padding: 7px 14px;
+    color: var(--text-tertiary);
+    padding: 6px 12px;
     border-radius: var(--radius-full);
     white-space: nowrap;
-    transition: all 0.25s ease;
+    transition: color 0.2s ease, background 0.2s ease;
   }
-  .nav-link:hover { color: #fff; background: rgba(255,255,255,0.06); }
-  .nav-link.active { background: var(--primary); color: #fff; box-shadow: 0 4px 14px var(--primary-glow); }
+  .nav-link:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.04); }
+  .nav-link.active { background: var(--accent); color: var(--bg); }
   .nav-dots {
-    width: 32px;
-    height: 32px;
+    width: 28px; height: 28px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    color: var(--text-muted);
+    font-size: 11px;
+    color: var(--text-tertiary);
     flex-shrink: 0;
+    letter-spacing: 1px;
   }
 
-  /* HERO SECTION */
-  .hero-wrap {
-    max-width: 1120px;
-    margin: 100px auto 0;
-    padding: 0 24px;
-  }
-  .hero {
-    position: relative;
-    overflow: hidden;
-    border-radius: 32px;
-    background: linear-gradient(135deg, rgba(13, 20, 36, 0.92) 0%, rgba(26, 37, 58, 0.85) 100%);
-    border: 1px solid var(--border-color);
-    padding: 64px 52px;
-    min-height: 500px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  /* ═══════════════════════════════════════
+     HERO — Asymmetric Left-Aligned
+     ═══════════════════════════════════════ */
+  .hero-section {
+    min-height: 100dvh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    align-items: center;
+    padding: 120px 0 80px;
   }
-  
-  .hero-glow-layer {
-    position: absolute;
-    top: -50%; right: -20%;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(6, 182, 212, 0.1) 50%, transparent 70%);
-    pointer-events: none;
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: center;
   }
-
+  .hero-content { position: relative; }
   .hero-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: var(--accent-dim);
+    border: 1px solid rgba(16, 185, 129, 0.2);
     border-radius: var(--radius-full);
-    padding: 6px 18px;
-    font-size: 13px;
+    padding: 5px 16px;
+    font-size: 12px;
     font-weight: 600;
-    color: #60A5FA;
+    color: var(--accent);
     width: fit-content;
-    margin-bottom: 20px;
-    backdrop-filter: blur(8px);
+    margin-bottom: 28px;
+    font-family: var(--mono);
+    letter-spacing: 0.02em;
   }
-  .hero-badge .pulse-dot {
-    width: 8px;
-    height: 8px;
+  .pulse-dot {
+    width: 7px; height: 7px;
     border-radius: 50%;
-    background: var(--tertiary);
-    box-shadow: 0 0 10px var(--tertiary);
-    animation: pulse 2s infinite;
+    background: var(--accent);
+    animation: pulse 2.5s infinite;
+    flex-shrink: 0;
   }
   @keyframes pulse {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
   }
-
-  .hero-title h1 {
-    font-family: 'Outfit', sans-serif;
-    font-size: clamp(36px, 5.5vw, 62px);
+  .hero-title {
+    font-size: clamp(38px, 5.5vw, 64px);
     font-weight: 800;
-    color: #fff;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
+    color: var(--text-primary);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
   }
-  .hero-title .gradient-text {
-    background: linear-gradient(135deg, #60A5FA 0%, #38BDF8 50%, #34D399 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .hero-title .accent {
+    color: var(--accent);
   }
-
   .hero-subtitle {
-    font-size: clamp(15.5px, 1.9vw, 18.5px);
-    color: var(--text-muted);
-    max-width: 780px;
-    margin-bottom: 28px;
+    font-size: clamp(15px, 1.6vw, 17px);
+    color: var(--text-secondary);
+    max-width: 540px;
+    margin-bottom: 32px;
     font-weight: 400;
-    line-height: 1.65;
+    line-height: 1.7;
   }
-  .hero-subtitle b {
-    color: var(--text-main);
+  .hero-subtitle strong {
+    color: var(--text-primary);
     font-weight: 600;
   }
-
   .hero-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    position: relative;
-    z-index: 1;
+    gap: 8px;
   }
   .hero-pill {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-full);
-    padding: 7px 16px;
-    font-size: 13px;
-    color: var(--text-main);
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.3s ease;
-  }
-  .hero-pill:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.22);
-    transform: translateY(-2px);
-  }
-
-  /* RESOURCE HUB / NOTION LINKS BAR */
-  .hub-wrap {
-    max-width: 1120px;
-    margin: 28px auto 0;
-    padding: 0 24px;
-  }
-  .hub-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 18px;
-  }
-  .hub-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    transition: all 0.3s ease;
-  }
-  .hub-card:hover {
-    border-color: var(--border-highlight);
-    background: var(--bg-card-hover);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-  }
-  .hub-info h4 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .hub-info p {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-  .hub-btn {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--primary);
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
     padding: 6px 14px;
-    white-space: nowrap;
-    transition: all 0.25s ease;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-family: var(--mono);
+    transition: all 0.3s var(--ease-out);
   }
-  .hub-card:hover .hub-btn {
-    background: var(--primary);
-    color: #fff;
+  .hero-pill:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
   }
 
-  /* SECTION HEADER */
-  section { padding: 100px 24px 0; }
-  
+  /* Hero Right — Floating Stats Card */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .stat-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .stat-value .accent { color: var(--accent); }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ═══════════════════════════════════════
+     SECTION HEADERS — Left-Aligned
+     ═══════════════════════════════════════ */
+  section { padding: 100px 0 0; }
+
   .sec-head {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 52px;
+    max-width: 1200px;
+    margin: 0 auto 56px;
+    padding: 0 24px;
   }
   .eyebrow {
-    font-family: 'Outfit', sans-serif;
-    font-size: 12px;
-    letter-spacing: 3.5px;
-    color: var(--primary);
-    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 600;
     text-transform: uppercase;
     margin-bottom: 12px;
     display: inline-block;
   }
   .sec-head h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: clamp(28px, 4vw, 42px);
+    font-size: clamp(28px, 3.5vw, 44px);
     font-weight: 800;
-    color: #fff;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    max-width: 600px;
   }
   .sec-head p {
-    color: var(--text-muted);
-    font-size: 15.5px;
+    color: var(--text-secondary);
+    font-size: 15px;
     margin-top: 12px;
     line-height: 1.65;
+    max-width: 560px;
   }
 
-  /* WORK CARDS */
+  /* ═══════════════════════════════════════
+     WORK GRID — Bento Asymmetric
+     ═══════════════════════════════════════ */
   .work-grid {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 0 24px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
-    gap: 24px;
-  }
-  @media(max-width: 560px) {
-    .work-grid { grid-template-columns: 1fr; }
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
   }
 
   .work-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 36px;
+    padding: 32px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
     overflow: hidden;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  }
-  .work-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 3px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: all 0.35s var(--ease-out);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
   .work-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--border-highlight);
-    background: var(--bg-card-hover);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 30px rgba(59, 130, 246, 0.15);
+    border-color: var(--border-hover);
+    background: var(--bg-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
-  .work-card:hover::before { opacity: 1; }
+  .work-card:active {
+    transform: translateY(-1px) scale(0.995);
+  }
 
   .wc-top {
     display: flex;
@@ -421,30 +398,33 @@
     margin-bottom: 20px;
   }
   .wc-num {
-    font-family: 'Outfit', sans-serif;
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--primary);
-    background: rgba(59, 130, 246, 0.12);
-    padding: 4px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 3px 10px;
     border-radius: var(--radius-full);
-    border: 1px solid rgba(59, 130, 246, 0.25);
+    letter-spacing: 0.5px;
   }
   .wc-year {
-    font-size: 13px;
-    color: var(--text-dim);
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    letter-spacing: 0.5px;
   }
   .wc-body h3 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
     margin-bottom: 10px;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
   }
   .wc-body p {
     font-size: 14px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     line-height: 1.7;
     margin-bottom: 24px;
   }
@@ -453,7 +433,7 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--border);
     padding-top: 18px;
   }
   .wc-tags {
@@ -462,129 +442,129 @@
     gap: 6px;
   }
   .wc-tag {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
-    padding: 4px 12px;
-    font-size: 11.5px;
-    color: var(--text-muted);
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-family: var(--mono);
     font-weight: 500;
   }
   .wc-arrow {
-    width: 38px;
-    height: 38px;
+    width: 36px; height: 36px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: var(--text-tertiary);
     flex-shrink: 0;
-    transition: all 0.3s ease;
+    font-size: 14px;
+    transition: all 0.3s var(--ease-out);
   }
   .work-card:hover .wc-arrow {
-    background: var(--primary);
-    border-color: var(--primary);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
     transform: rotate(-45deg);
-    box-shadow: 0 0 15px var(--primary-glow);
   }
 
-  /* ABOUT SECTION */
+  /* ═══════════════════════════════════════
+     ABOUT — Asymmetric Split
+     ═══════════════════════════════════════ */
   .about-grid {
-    max-width: 1080px;
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 0 24px;
     display: grid;
-    grid-template-columns: 1fr 1.3fr;
+    grid-template-columns: 280px 1fr;
     gap: 48px;
-    align-items: center;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 32px;
-    padding: 52px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    align-items: start;
   }
   .about-avatar-card {
-    aspect-ratio: 4/4.5;
-    border-radius: 24px;
-    background: linear-gradient(145deg, rgba(26, 37, 58, 0.9), rgba(13, 20, 36, 0.95));
-    border: 1px solid var(--border-color);
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
     overflow: hidden;
-    box-shadow: inset 0 0 40px rgba(59, 130, 246, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
-  .about-avatar-card .avatar-text {
-    font-family: 'Outfit', sans-serif;
-    font-size: 68px;
+  .avatar-text {
+    font-size: 56px;
     font-weight: 800;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent);
+    letter-spacing: -0.04em;
   }
-  .about-avatar-card .avatar-subtitle {
-    font-size: 12.5px;
-    font-weight: 600;
+  .avatar-subtitle {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--text-dim);
-    margin-top: 6px;
+    color: var(--text-tertiary);
+    margin-top: 8px;
   }
   .about-copy p {
-    color: var(--text-muted);
-    font-size: 15.5px;
+    color: var(--text-secondary);
+    font-size: 15px;
     line-height: 1.8;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
-  .about-copy b {
-    color: #fff;
+  .about-copy strong {
+    color: var(--text-primary);
     font-weight: 600;
   }
   .about-pills {
     display: flex;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 24px;
     flex-wrap: wrap;
   }
   .about-pill {
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.25);
+    background: var(--accent-dim);
+    border: 1px solid rgba(16, 185, 129, 0.15);
     border-radius: var(--radius-full);
     padding: 5px 14px;
-    font-size: 12.5px;
-    color: #60A5FA;
-    font-weight: 600;
-  }
-  @media(max-width: 850px) {
-    .about-grid { grid-template-columns: 1fr; padding: 36px; gap: 36px; }
+    font-size: 12px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 500;
   }
 
-  /* EXPERIENCE TIMELINE */
+  /* ═══════════════════════════════════════
+     EXPERIENCE TIMELINE
+     ═══════════════════════════════════════ */
   .timeline {
-    max-width: 1080px;
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 0 24px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 20px;
   }
   .t-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 40px;
-    transition: all 0.35s ease;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    padding: 36px;
+    transition: all 0.35s var(--ease-out);
     position: relative;
     overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
   .t-card:hover {
-    border-color: var(--border-highlight);
-    background: var(--bg-card-hover);
-    transform: translateY(-4px);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    border-color: var(--border-hover);
+    background: var(--bg-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
   .t-header {
     display: flex;
@@ -593,579 +573,664 @@
     flex-wrap: wrap;
     gap: 16px;
     margin-bottom: 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--border);
     padding-bottom: 18px;
   }
   .t-role {
-    font-family: 'Outfit', sans-serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
   }
   .t-org {
-    color: var(--primary);
-    font-size: 15px;
+    color: var(--accent);
+    font-size: 14px;
     font-weight: 600;
     margin-top: 4px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
+  .t-org::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
   .t-date {
-    background: rgba(59, 130, 246, 0.12);
-    color: #60A5FA;
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(16, 185, 129, 0.15);
     border-radius: var(--radius-full);
-    padding: 5px 16px;
-    font-size: 12.5px;
+    padding: 4px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
+    letter-spacing: 0.3px;
   }
   .t-bullets {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
   .t-bullets li {
     position: relative;
-    padding-left: 26px;
-    color: var(--text-muted);
-    font-size: 14.5px;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
     line-height: 1.7;
   }
   .t-bullets li::before {
-    content: "✦";
+    content: '';
     position: absolute;
     left: 0;
-    top: 1px;
-    color: var(--secondary);
-    font-size: 13px;
+    top: 9px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.6;
   }
   .t-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     margin-top: 20px;
     padding-top: 16px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--border);
   }
   .t-chip {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
-    padding: 4px 12px;
-    font-size: 11.5px;
-    color: var(--text-dim);
+    padding: 3px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
     font-weight: 500;
   }
 
-  /* EDUCATION SECTION */
+  /* ═══════════════════════════════════════
+     EDUCATION
+     ═══════════════════════════════════════ */
   .edu-grid {
-    max-width: 1080px;
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 0 24px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
   }
   .edu-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 36px;
-    transition: all 0.3s ease;
+    padding: 32px;
+    transition: all 0.3s var(--ease-out);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
   .edu-card:hover {
-    border-color: var(--border-highlight);
-    background: var(--bg-card-hover);
-    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    background: var(--bg-hover);
+    transform: translateY(-3px);
   }
   .edu-icon {
-    font-size: 32px;
-    margin-bottom: 16px;
+    width: 40px; height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .edu-icon svg {
+    width: 20px; height: 20px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .edu-card h3 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
   }
-  .edu-card .edu-inst {
-    color: var(--primary);
-    font-size: 14.5px;
+  .edu-inst {
+    color: var(--accent);
+    font-size: 13px;
     font-weight: 600;
     margin: 4px 0 12px;
   }
   .edu-card p {
-    font-size: 13.5px;
-    color: var(--text-muted);
+    font-size: 13px;
+    color: var(--text-secondary);
     line-height: 1.65;
   }
-  .edu-card .edu-year {
-    font-size: 12.5px;
-    color: var(--text-dim);
-    font-weight: 600;
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-weight: 500;
     margin-top: 20px;
     padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.5px;
   }
 
-  /* CERTIFICATIONS SECTION */
+  /* ═══════════════════════════════════════
+     CERTIFICATIONS — Dense Grid
+     ═══════════════════════════════════════ */
   .cert-grid {
-    max-width: 1080px;
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 0 24px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
   .cert-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
     border-radius: var(--radius-md);
     padding: 24px 28px;
-    transition: all 0.3s ease;
+    transition: all 0.3s var(--ease-out);
     display: flex;
     align-items: flex-start;
     gap: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
   .cert-card:hover {
-    border-color: var(--border-highlight);
-    background: var(--bg-card-hover);
-    transform: translateY(-3px);
+    border-color: var(--border-hover);
+    background: var(--bg-hover);
+    transform: translateY(-2px);
   }
   .cert-badge-icon {
-    width: 42px; height: 42px;
-    border-radius: 12px;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.25);
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-dim);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
     flex-shrink: 0;
   }
+  .cert-badge-icon svg {
+    width: 18px; height: 18px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .cert-content h4 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
     line-height: 1.3;
+    letter-spacing: -0.01em;
   }
   .cert-content .cert-issuer {
-    font-size: 13px;
-    color: var(--secondary);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
     font-weight: 600;
     margin-top: 4px;
+    letter-spacing: 0.3px;
   }
   .cert-content p {
     font-size: 12.5px;
-    color: var(--text-muted);
+    color: var(--text-tertiary);
     margin-top: 6px;
     line-height: 1.5;
   }
 
-  /* SKILLS MATRIX */
+  /* ═══════════════════════════════════════
+     SKILLS — Negative Space Grouping
+     ═══════════════════════════════════════ */
   .skills-wrap {
-    max-width: 1080px;
+    max-width: 1200px;
     margin: 0 auto;
+    padding: 0 24px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
   .skill-group {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 32px;
+    padding: 28px 32px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
   .skill-group h4 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 700;
-    color: #fff;
-    margin-bottom: 18px;
+    color: var(--text-primary);
+    margin-bottom: 16px;
     display: flex;
     align-items: center;
     gap: 10px;
+    letter-spacing: -0.01em;
+  }
+  .skill-group h4::before {
+    content: '';
+    width: 4px; height: 16px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
   }
   .skill-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
   .skill-chip {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
-    padding: 5px 14px;
-    font-size: 12.5px;
-    color: var(--text-muted);
+    padding: 4px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .skill-chip:hover {
+    border-color: var(--border-hover);
+    background: rgba(255, 255, 255, 0.06);
   }
 
-  /* RESUME SECTION */
+  /* ═══════════════════════════════════════
+     RESUME / CONTACT
+     ═══════════════════════════════════════ */
   .resume-wrap {
-    max-width: 880px;
+    max-width: 840px;
     margin: 0 auto;
+    padding: 0 24px;
   }
   .resume-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 32px;
-    padding: 48px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 44px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
   .btn-primary {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, var(--primary) 0%, #2563EB 100%);
-    color: #fff;
+    background: var(--accent);
+    color: var(--bg);
     border-radius: var(--radius-full);
-    padding: 14px 32px;
+    padding: 12px 28px;
     font-weight: 700;
-    font-size: 15px;
-    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
     border: none;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 24px var(--primary-glow);
+    transition: all 0.3s var(--ease-out);
+    letter-spacing: -0.01em;
   }
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
-    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2);
+    filter: brightness(1.1);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
   }
   .contact-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 32px;
   }
   .contact-pill {
-    font-size: 13px;
-    color: var(--text-muted);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
-    padding: 7px 16px;
+    padding: 6px 14px;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    transition: all 0.2s ease;
   }
-  
+  .contact-pill:hover {
+    border-color: var(--border-hover);
+  }
   .r-item {
     margin-bottom: 24px;
     padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--border);
   }
   .r-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
   .r-item h4 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 17.5px;
+    font-size: 16px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
   }
   .r-item .r-meta {
-    font-size: 13px;
-    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
     margin: 4px 0 8px;
     font-weight: 600;
+    letter-spacing: 0.3px;
   }
   .r-item ul {
     padding-left: 18px;
-    font-size: 14px;
-    color: var(--text-muted);
+    font-size: 13.5px;
+    color: var(--text-secondary);
     line-height: 1.7;
   }
 
-  /* FOOTER */
+  /* ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ */
   footer {
-    background: linear-gradient(180deg, rgba(13, 19, 33, 0.95) 0%, #030712 100%);
-    border-top: 1px solid var(--border-color);
-    border-radius: 40px 40px 0 0;
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--border);
     margin-top: 120px;
-    padding: 90px 24px 40px;
+    padding: 80px 24px 40px;
     text-align: center;
-    color: #fff;
-    position: relative;
-    overflow: hidden;
   }
   footer h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: clamp(28px, 4.5vw, 46px);
+    font-size: clamp(26px, 3.5vw, 40px);
     font-weight: 800;
-    max-width: 760px;
+    max-width: 600px;
     margin: 0 auto 28px;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     line-height: 1.2;
   }
   .mail-btn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
-    padding: 14px 32px;
-    color: #fff;
+    padding: 12px 28px;
+    color: var(--text-primary);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
     display: inline-flex;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
-    transition: all 0.3s ease;
+    transition: all 0.3s var(--ease-out);
   }
   .mail-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-hover);
     transform: translateY(-2px);
+  }
+  .mail-btn:active {
+    transform: translateY(0) scale(0.98);
   }
   .socials {
     display: flex;
     justify-content: center;
-    gap: 14px;
-    margin-top: 36px;
+    gap: 10px;
+    margin-top: 32px;
     flex-wrap: wrap;
   }
   .social {
-    width: 46px;
-    height: 46px;
+    width: 42px; height: 42px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
-    font-size: 17px;
-    color: var(--text-muted);
+    transition: all 0.3s var(--ease-out);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-tertiary);
   }
   .social:hover {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-    transform: translateY(-3px);
-    box-shadow: 0 0 20px var(--primary-glow);
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .social:active {
+    transform: translateY(0) scale(0.95);
   }
   .bottom-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    margin-top: 56px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
     padding-top: 24px;
-    font-size: 13.5px;
-    color: var(--text-dim);
-    max-width: 1120px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
   }
   .back-top {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.04);
     border-radius: var(--radius-full);
-    padding: 8px 20px;
+    padding: 6px 16px;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--text-muted);
-    font-size: 13px;
+    border: 1px solid var(--border);
+    color: var(--text-tertiary);
+    font-family: var(--mono);
+    font-size: 11px;
     font-weight: 600;
-    transition: all 0.3s ease;
+    transition: all 0.3s var(--ease-out);
   }
   .back-top:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-hover);
   }
-  @media(max-width: 580px) {
-    .bottom-bar { flex-direction: column; gap: 16px; text-align: center; }
+
+  /* ═══════════════════════════════════════
+     RESPONSIVE — Aggressive Mobile Collapse
+     ═══════════════════════════════════════ */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { order: -1; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .about-avatar-card { max-width: 200px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+    .skills-wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 580px) {
+    .hero-section { padding: 100px 0 60px; }
+    .hero-title { font-size: 32px; }
+    .stat-row { grid-template-columns: 1fr; }
+    nav { padding: 5px 10px; gap: 6px; }
+    .nav-name { font-size: 12px; }
+    .bottom-bar { flex-direction: column; gap: 12px; text-align: center; }
+    .resume-card { padding: 28px; }
+    section { padding: 72px 0 0; }
   }
 </style>
 </head>
 <body>
 
-<!-- Ambient Light Mesh -->
-<div class="ambient-bg">
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
-  <div class="glow-orb orb-3"></div>
-</div>
-
-<!-- Floating Glass Navbar -->
+<!-- Navigation — Floating Capsule -->
 <nav id="mainNav">
   <div class="nav-avatar">SI</div>
   <span class="nav-name">SEIKH IMRAN</span>
   <div class="nav-divider"></div>
   <div class="nav-links">
-    <a href="#work" class="nav-link">Work &amp; Products</a>
+    <a href="#work" class="nav-link">Work</a>
     <a href="#about" class="nav-link">About</a>
     <a href="#experience" class="nav-link">Experience</a>
     <a href="#education" class="nav-link">Education</a>
-    <a href="#certifications" class="nav-link">Certifications</a>
+    <a href="#certifications" class="nav-link">Certs</a>
     <a href="#resume" class="nav-link">Resume</a>
   </div>
-  <div class="nav-dots">•••</div>
+  <div class="nav-dots">&middot;&middot;&middot;</div>
 </nav>
 
-<!-- Hero Section -->
-<div class="hero-wrap reveal">
-  <div class="hero">
-    <div class="hero-glow-layer"></div>
-    <div class="hero-badge">
-      <span class="pulse-dot"></span> Available for AI APM, AI Project Manager &amp; SaaS Implementation Roles
-    </div>
-    <div class="hero-title">
-      <h1>
-        Implementation Specialist<br>
-        <span class="gradient-text">&amp; AI Product Manager</span>
+<!-- ═══════════════════════════════════════
+     HERO — Asymmetric Left-Aligned
+     ═══════════════════════════════════════ -->
+<section class="hero-section">
+  <div class="hero-inner">
+    <div class="hero-content reveal">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span> Available for AI APM, AI Project Manager &amp; SaaS Implementation Roles
+      </div>
+      <h1 class="hero-title">
+        Implementation<br>Specialist <span class="accent">&amp;</span><br>AI Product Manager
       </h1>
+      <p class="hero-subtitle">
+        Over <strong>2+ years at ADP</strong> driving end-to-end HRIS system implementations, complex payroll processing, and regulatory workflows across <strong>UK, Ireland, and Australia</strong> &mdash; returned to <strong>UK Implementation from April 2026</strong> following a successful AU market pilot.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Hyderabad, India</span>
+        <span class="hero-pill">2+ Years HRIS &amp; Payroll at ADP</span>
+        <span class="hero-pill">UK &amp; AU Implementations</span>
+        <span class="hero-pill">MBA (Marketing &amp; HR)</span>
+        <span class="hero-pill">SehatAI / FintLer / Intentio</span>
+      </div>
     </div>
-    <p class="hero-subtitle">
-      Over <b>2+ years at ADP</b> driving end-to-end HRIS system implementations, complex payroll processing, and regulatory workflows across <b>UK, Ireland, and Australia</b> — returned to <b>UK Implementation from April 2026</b> following a successful Australia (AU) market pilot.
-    </p>
-    <div class="hero-pills">
-      <span class="hero-pill">📍 Hyderabad, India</span>
-      <span class="hero-pill">⚡ 2+ Years End-to-End HRIS &amp; Payroll at ADP</span>
-      <span class="hero-pill">🇬🇧 UK &amp; 🇦🇺 AU Market Implementations</span>
-      <span class="hero-pill">🎓 MBA (Marketing &amp; HR) &amp; BCom</span>
-      <span class="hero-pill">🤖 SehatAI, FintLer &amp; Intentio Builder</span>
+    <div class="hero-visual reveal">
+      <div class="stat-card">
+        <div class="stat-label">Current Role</div>
+        <div class="stat-value">Implementation<br>Consultant <span class="accent">@ ADP</span></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">Markets</div>
+          <div class="stat-value">UK &middot; IE &middot; AU</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">AI Products Shipped</div>
+          <div class="stat-value"><span class="accent">4</span> Live</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Enterprise Clients Delivered</div>
+        <div class="stat-value">7+ Fast-Track &middot; <span class="accent">Top-Tier NPS</span></div>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- Resource Hub Bar (Notion & External Links) -->
-<div class="hub-wrap reveal">
-  <div class="hub-grid">
-    <a href="https://notion.so/portfolio" target="_blank" class="hub-card">
-      <div class="hub-info">
-        <h4>📘 Notion Product Portfolio</h4>
-        <p>PRDs, interactive demos &amp; architecture specs for PayAI &amp; Lumenci AI</p>
-      </div>
-      <span class="hub-btn">Open Notion ↗</span>
-    </a>
-
-    <a href="https://notion.so/cv" target="_blank" class="hub-card">
-      <div class="hub-info">
-        <h4>📄 Interactive Notion CV</h4>
-        <p>Full interactive CV with clickable links &amp; live updates</p>
-      </div>
-      <span class="hub-btn">View CV ↗</span>
-    </a>
-
-    <a href="https://notion.so/carousel" target="_blank" class="hub-card">
-      <div class="hub-info">
-        <h4>📊 LinkedIn Carousel</h4>
-        <p>HCM &amp; Payroll Automation — 12-slide product breakdown</p>
-      </div>
-      <span class="hub-btn">View Deck ↗</span>
-    </a>
-  </div>
-</div>
-
-<!-- Selected Work Section -->
+<!-- ═══════════════════════════════════════
+     SELECTED WORK — Bento Grid
+     ═══════════════════════════════════════ -->
 <section id="work">
   <div class="sec-head reveal">
-    <div class="eyebrow">✦ Recent AI Products</div>
+    <div class="eyebrow">// Recent Work</div>
     <h2>Independent AI Products &amp; SaaS Systems</h2>
-    <p>Recent production AI applications, agentic workflows, and SaaS product concepts I've conceived, architected, and shipped.</p>
+    <p>Production AI applications, agentic workflows, and SaaS product concepts I've conceived, architected, and shipped.</p>
   </div>
-  
+
   <div class="work-grid">
-    <!-- 01: SehatAI (2026 RECENT) -->
+    <!-- 01: SehatAI -->
     <div class="work-card reveal">
       <div class="wc-top">
         <span class="wc-num">01</span>
-        <span class="wc-year">2026 · Latest</span>
+        <span class="wc-year">2026 // Latest</span>
       </div>
       <div class="wc-body">
-        <h3>SehatAI — Clinical Decision Support Assistant</h3>
+        <h3>SehatAI &mdash; Clinical Decision Support Assistant</h3>
         <p>An AI-powered pre-consultation triage assistant built for India's ABHA-linked primary health centres. Parses synthetic FHIR patient records into a 3-second clinical summary, backed by a self-built evaluation framework scoring safety and accuracy (averaging 9.4/10 across 15 test cases).</p>
       </div>
       <div class="wc-bottom">
         <div class="wc-tags">
           <span class="wc-tag">FastAPI</span><span class="wc-tag">Next.js</span><span class="wc-tag">Gemini AI</span><span class="wc-tag">FHIR R4</span><span class="wc-tag">Clinical Eval</span>
         </div>
-        <a href="https://sehatae.netlify.app/" target="_blank" class="wc-arrow">→</a>
+        <a href="https://sehatae.netlify.app/" target="_blank" class="wc-arrow">&rarr;</a>
       </div>
     </div>
 
-    <!-- 02: FintLer (2026 RECENT) -->
+    <!-- 02: FintLer -->
     <div class="work-card reveal">
       <div class="wc-top">
         <span class="wc-num">02</span>
-        <span class="wc-year">2026 · Latest</span>
+        <span class="wc-year">2026 // Latest</span>
       </div>
       <div class="wc-body">
-        <h3>FintLer — AI Financial Clarity Engine</h3>
+        <h3>FintLer &mdash; AI Financial Clarity Engine</h3>
         <p>Turns invisible UPI micro-transactions into plain-language behavioral spending insights for Indian users. Deliberately positioned with zero lending, zero ads, and zero data reselling. Scoped from PRD and competitive analysis to a live deployed app.</p>
       </div>
       <div class="wc-bottom">
         <div class="wc-tags">
           <span class="wc-tag">React / Vite</span><span class="wc-tag">Supabase</span><span class="wc-tag">Gemini AI</span><span class="wc-tag">Privacy-first</span>
         </div>
-        <a href="https://fintlerai.netlify.app" target="_blank" class="wc-arrow">→</a>
+        <a href="https://fintlerai.netlify.app" target="_blank" class="wc-arrow">&rarr;</a>
       </div>
     </div>
 
-    <!-- 03: Intentio Stylist AI (2026 RECENT) -->
+    <!-- 03: Intentio -->
     <div class="work-card reveal">
       <div class="wc-top">
         <span class="wc-num">03</span>
-        <span class="wc-year">2026 · Latest</span>
+        <span class="wc-year">2026 // Latest</span>
       </div>
       <div class="wc-body">
         <h3>Intentio Stylist AI</h3>
-        <p>A context-aware fashion recommendation web app, designed and shipped using AI-assisted development tooling — from concept through UI design to a live, publicly deployed web application.</p>
+        <p>A context-aware fashion recommendation web app, designed and shipped using AI-assisted development tooling &mdash; from concept through UI design to a live, publicly deployed web application.</p>
       </div>
       <div class="wc-bottom">
         <div class="wc-tags">
           <span class="wc-tag">TypeScript</span><span class="wc-tag">React</span><span class="wc-tag">Netlify</span><span class="wc-tag">AI Styling Agent</span>
         </div>
-        <a href="https://intetio.netlify.app" target="_blank" class="wc-arrow">→</a>
+        <a href="https://intetio.netlify.app" target="_blank" class="wc-arrow">&rarr;</a>
       </div>
     </div>
 
-    <!-- 04: AI Automation Workflows & Agentic Pipelines (2025–2026) -->
+    <!-- 04: n8n Automations -->
     <div class="work-card reveal">
       <div class="wc-top">
         <span class="wc-num">04</span>
-        <span class="wc-year">2025–2026 · Active</span>
+        <span class="wc-year">2025-2026 // Active</span>
       </div>
       <div class="wc-body">
         <h3>Autonomous AI Agent Workflows (n8n &amp; LLMs)</h3>
-        <p>Production AI-driven n8n workflows connecting Claude 3.5, OpenAI, and Gemini agents to Telegram, Gmail, and Google Sheets — featuring an automated customer-support triage bot, embeddable chat widget, stock-analysis reporting pipeline, and CRO optimizer.</p>
+        <p>Production AI-driven n8n workflows connecting Claude 3.5, OpenAI, and Gemini agents to Telegram, Gmail, and Google Sheets &mdash; featuring an automated customer-support triage bot, embeddable chat widget, stock-analysis reporting pipeline, and CRO optimizer.</p>
       </div>
       <div class="wc-bottom">
         <div class="wc-tags">
           <span class="wc-tag">n8n</span><span class="wc-tag">Claude 3.5</span><span class="wc-tag">OpenAI / Gemini</span><span class="wc-tag">Agentic Workflows</span>
         </div>
-        <a href="https://github.com/seikhimranul-arch/n8n-automations" target="_blank" class="wc-arrow">→</a>
+        <a href="https://github.com/seikhimranul-arch/n8n-automations" target="_blank" class="wc-arrow">&rarr;</a>
       </div>
     </div>
 
-
-    <!-- 06: PayAI Validation Engine (PAST WORK CONCEPT) -->
-    <div class="work-card reveal">
+    <!-- 05: PayAI -->
+    <div class="work-card reveal" style="grid-column: 1 / -1;">
       <div class="wc-top">
-        <span class="wc-num">06</span>
+        <span class="wc-num">05</span>
         <span class="wc-year">Concept Work</span>
       </div>
       <div class="wc-body">
-        <h3>PayAI Validation Engine — B2B SaaS Concept</h3>
+        <h3>PayAI Validation Engine &mdash; B2B SaaS Concept</h3>
         <p>Conceived B2B2B payroll validation platform targeting top HCM vendors (Rippling, Gusto, ADP). Engineered Rules-as-a-Service architecture (FLSA, IRS Forms 941/940/W-3, state compliance) with automated Stripe metering and 3 interactive validation MVP engines.</p>
       </div>
       <div class="wc-bottom">
         <div class="wc-tags">
           <span class="wc-tag">Rules-as-a-Service</span><span class="wc-tag">FLSA/IRS Compliance</span><span class="wc-tag">Payroll Validation</span><span class="wc-tag">PRD &amp; GTM</span>
         </div>
-        <a href="https://notion.so/portfolio" target="_blank" class="wc-arrow">→</a>
+        <a href="#" class="wc-arrow">&rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- About Section -->
+<!-- ═══════════════════════════════════════
+     ABOUT
+     ═══════════════════════════════════════ -->
 <section id="about">
   <div class="sec-head reveal">
-    <div class="eyebrow">✦ About Me</div>
+    <div class="eyebrow">// About</div>
     <h2>At the Intersection of SaaS Implementation &amp; AI Engineering</h2>
   </div>
   <div class="about-grid reveal">
@@ -1174,12 +1239,12 @@
       <div class="avatar-subtitle">ADP Specialist</div>
     </div>
     <div class="about-copy">
-      <p>I am a <b>SaaS Implementation Specialist &amp; AI Product Manager</b> with over 2+ years of experience at <b>ADP</b> — specializing in end-to-end platform implementation, enterprise system configuration, client onboarding, and complex multi-country payroll processing across the <b>UK, Ireland, and Australia</b>.</p>
-      <p>Having driven end-to-end implementation from day one, I returned to <b>UK Implementation in April 2026</b> following a successful pilot project for the <b>Australia market</b>. I combine domain expertise with hands-on AI product building (SehatAI, FintLer, Intentio Stylist AI, n8n Agent Pipelines) backed by an <b>MBA in Marketing &amp; HR</b> and a <b>BCom</b> degree.</p>
+      <p>I am a <strong>SaaS Implementation Specialist &amp; AI Product Manager</strong> with over 2+ years of experience at <strong>ADP</strong> &mdash; specializing in end-to-end platform implementation, enterprise system configuration, client onboarding, and complex multi-country payroll processing across the <strong>UK, Ireland, and Australia</strong>.</p>
+      <p>Having driven end-to-end implementation from day one, I returned to <strong>UK Implementation in April 2026</strong> following a successful pilot project for the <strong>Australia market</strong>. I combine domain expertise with hands-on AI product building (SehatAI, FintLer, Intentio Stylist AI, n8n Agent Pipelines) backed by an <strong>MBA in Marketing &amp; HR</strong> and a <strong>BCom</strong> degree.</p>
       <div class="about-pills">
         <span class="about-pill">ADP HCM &amp; Payroll</span>
         <span class="about-pill">End-to-End HRIS</span>
-        <span class="about-pill">UK Implementation (Apr 2026 – Present)</span>
+        <span class="about-pill">UK Implementation (Apr 2026 &ndash; Present)</span>
         <span class="about-pill">AU Market Pilot (Successful)</span>
         <span class="about-pill">MBA (Marketing &amp; HR)</span>
         <span class="about-pill">n8n Automation</span>
@@ -1188,23 +1253,25 @@
   </div>
 </section>
 
-<!-- Experience Section -->
+<!-- ═══════════════════════════════════════
+     EXPERIENCE
+     ═══════════════════════════════════════ -->
 <section id="experience">
   <div class="sec-head reveal">
-    <div class="eyebrow">✦ Professional Experience</div>
+    <div class="eyebrow">// Experience</div>
     <h2>Work History at ADP</h2>
     <p>Delivering enterprise-scale HRIS implementations, payroll configuration, and integration workflows.</p>
   </div>
-  
-  <div class="timeline reveal">
-    <!-- Item 1: UK Implementation (Apr 2026 – Present) -->
-    <div class="t-card">
+
+  <div class="timeline">
+    <!-- UK Implementation -->
+    <div class="t-card reveal">
       <div class="t-header">
         <div>
           <div class="t-role">Implementation Consultant</div>
-          <div class="t-org">🏢 ADP — UK Market</div>
+          <div class="t-org">ADP &mdash; UK Market</div>
         </div>
-        <div class="t-date">Apr 2026 – Present</div>
+        <div class="t-date">Apr 2026 &ndash; Present</div>
       </div>
       <ul class="t-bullets">
         <li>Returned to UK HRIS &amp; Payroll Implementation from April 2026 following the successful completion and rollout of the Australia (AU) Market Pilot project.</li>
@@ -1212,121 +1279,129 @@
         <li>Translating client business requirements into configured system logic, resolving implementation challenges, and leveraging automated n8n workflows for fast-track delivery and high NPS outcomes.</li>
       </ul>
       <div class="t-chips">
-        <span class="t-chip">End-to-End HRIS Implementation</span>
-        <span class="t-chip">UK Payroll Processing</span>
+        <span class="t-chip">End-to-End HRIS</span>
+        <span class="t-chip">UK Payroll</span>
         <span class="t-chip">Client Onboarding</span>
         <span class="t-chip">System Configuration</span>
         <span class="t-chip">n8n Automation</span>
       </div>
     </div>
 
-    <!-- Item 2: Lifion Developer IC (Sep 2025 – Apr 2026) -->
-    <div class="t-card">
+    <!-- AU Pilot -->
+    <div class="t-card reveal">
       <div class="t-header">
         <div>
           <div class="t-role">Implementation Operation Consultant</div>
-          <div class="t-org">🏢 ADP — Australia Market Pilot</div>
+          <div class="t-org">ADP &mdash; Australia Market Pilot</div>
         </div>
-        <div class="t-date">Sep 2025 – Apr 2026</div>
+        <div class="t-date">Sep 2025 &ndash; Apr 2026</div>
       </div>
       <ul class="t-bullets">
         <li>Successfully piloted HCM &amp; HRIS integration workflows for the Australia market, scoping functional requirements against local payroll and superannuation regulatory constraints.</li>
         <li>Supported Functional Consultant to implement enterprise-level clients, validating data, creating CSV imports, and executing complex system configurations.</li>
         <li>Partnered with cross-functional engineering and delivery teams to translate client-specific business rules into configured system logic and seamless data pipelines.</li>
         <li>Managed Siebel CRM to support enterprise-level HRIS implementation lifecycles, integration tracking, and configuration validation.</li>
-        <li>Identified systemic data validation failure patterns across enterprise implementations — forming the domain foundation for the PayAI product concept.</li>
+        <li>Identified systemic data validation failure patterns across enterprise implementations &mdash; forming the domain foundation for the PayAI product concept.</li>
       </ul>
       <div class="t-chips">
-        <span class="t-chip">AU Market Pilot (Successful)</span>
-        <span class="t-chip">End-to-End HRIS Integration</span>
-        <span class="t-chip">Australia Payroll &amp; Superannuation</span>
+        <span class="t-chip">AU Market Pilot</span>
+        <span class="t-chip">HRIS Integration</span>
+        <span class="t-chip">AU Payroll &amp; Super</span>
         <span class="t-chip">STP Reporting</span>
         <span class="t-chip">Siebel CRM</span>
       </div>
     </div>
 
-    <!-- Item 3: Associate Functional Consultant (Jul 2024 – Sep 2025) -->
-    <div class="t-card">
+    <!-- Associate -->
+    <div class="t-card reveal">
       <div class="t-header">
         <div>
           <div class="t-role">Associate Implementation Consultant</div>
-          <div class="t-org">🏢 ADP — UK &amp; Ireland Market</div>
+          <div class="t-org">ADP &mdash; UK &amp; Ireland Market</div>
         </div>
-        <div class="t-date">Jul 2024 – Sep 2025</div>
+        <div class="t-date">Jul 2024 &ndash; Sep 2025</div>
       </div>
       <ul class="t-bullets">
         <li>Moved to UK implementation in April 2025, driving end-to-end HRIS system implementation and complex payroll processing for UK and Ireland enterprise clients.</li>
         <li>Led comprehensive requirements-gathering, gap analysis, and functional architecture for 7 enterprise client rollouts via fast-track migrations with top-tier NPS outcomes.</li>
-        <li>Automated internal implementation workflows and data transformation pipelines using <b>n8n</b>, significantly reducing manual configuration effort and operational overhead.</li>
+        <li>Automated internal implementation workflows and data transformation pipelines using <strong>n8n</strong>, significantly reducing manual configuration effort and operational overhead.</li>
         <li>Collaborated closely with Product, Engineering, and Operations teams to resolve complex implementation challenges and improve platform delivery quality.</li>
       </ul>
       <div class="t-chips">
-        <span class="t-chip">End-to-End HRIS Implementation</span>
-        <span class="t-chip">UK &amp; Ireland Payroll Processing</span>
+        <span class="t-chip">HRIS Implementation</span>
+        <span class="t-chip">UK &amp; IE Payroll</span>
         <span class="t-chip">n8n Automation</span>
         <span class="t-chip">Requirements Gathering</span>
-        <span class="t-chip">Enterprise Client Delivery</span>
+        <span class="t-chip">Enterprise Delivery</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Education Section -->
+<!-- ═══════════════════════════════════════
+     EDUCATION
+     ═══════════════════════════════════════ -->
 <section id="education">
   <div class="sec-head reveal">
-    <div class="eyebrow">✦ Academic Foundation</div>
-    <h2>Education</h2>
+    <div class="eyebrow">// Education</div>
+    <h2>Academic Foundation</h2>
     <p>Combining business management, human resources, and commercial foundation.</p>
   </div>
-  
+
   <div class="edu-grid reveal">
-    <!-- MBA -->
     <div class="edu-card">
       <div>
-        <div class="edu-icon">🎓</div>
-        <h3>Master of Business Administration (MBA)</h3>
+        <div class="edu-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3>Master of Business Administration</h3>
         <div class="edu-inst">Birla Global University</div>
-        <p>Specialized in <b>Marketing &amp; Human Resources</b>. Coursework in HR Strategy, Consumer Analytics, Organizational Behavior, Business Process Optimization, and Strategic Management.</p>
+        <p>Specialized in <strong>Marketing &amp; Human Resources</strong>. Coursework in HR Strategy, Consumer Analytics, Organizational Behavior, Business Process Optimization, and Strategic Management.</p>
       </div>
-      <div class="edu-year">2022 – 2024 · Master's Degree</div>
+      <div class="edu-year">2022 &ndash; 2024 // Master's Degree</div>
     </div>
 
-    <!-- BCom -->
     <div class="edu-card">
       <div>
-        <div class="edu-icon">🏛️</div>
+        <div class="edu-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14"/><path d="M4 13h16"/><path d="M12 3v18"/><path d="M8 13v4"/><path d="M16 13v4"/></svg>
+        </div>
         <h3>Bachelor of Commerce (BCom)</h3>
         <div class="edu-inst">Aligarh Muslim University</div>
-        <p>Focused on <b>Business Administration &amp; Management</b>. Core studies in Business Accounting, Financial Markets, Commercial Law, and Business Economics.</p>
+        <p>Focused on <strong>Business Administration &amp; Management</strong>. Core studies in Business Accounting, Financial Markets, Commercial Law, and Business Economics.</p>
       </div>
-      <div class="edu-year">2019 – 2022 · Bachelor's Degree</div>
+      <div class="edu-year">2019 &ndash; 2022 // Bachelor's Degree</div>
     </div>
 
-    <!-- Schooling -->
     <div class="edu-card">
       <div>
-        <div class="edu-icon">🏫</div>
+        <div class="edu-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
         <h3>Senior Secondary (Commerce)</h3>
         <div class="edu-inst">Delhi Public School, Nalco Nagar, Angul</div>
-        <p>Specialized in Commerce stream (Accountancy, Business Studies, Economics, and Mathematics).</p>
+        <p>Commerce stream &mdash; Accountancy, Business Studies, Economics, and Mathematics.</p>
       </div>
-      <div class="edu-year">2016 – 2018 · High School</div>
+      <div class="edu-year">2016 &ndash; 2018 // High School</div>
     </div>
   </div>
 </section>
 
-<!-- Certifications Section -->
+<!-- ═══════════════════════════════════════
+     CERTIFICATIONS
+     ═══════════════════════════════════════ -->
 <section id="certifications">
   <div class="sec-head reveal">
-    <div class="eyebrow">✦ Continuous Learning</div>
+    <div class="eyebrow">// Credentials</div>
     <h2>Certifications &amp; Credentials</h2>
     <p>Professional certifications across AI, Relationship Management, HR Strategy, and Financial Markets.</p>
   </div>
 
   <div class="cert-grid reveal">
-    <!-- AI PM Certification -->
     <div class="cert-card">
-      <div class="cert-badge-icon">🧠</div>
+      <div class="cert-badge-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v2a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/><path d="M16 15H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/></svg>
+      </div>
       <div class="cert-content">
         <h4>AI Product Manager Certification</h4>
         <div class="cert-issuer">Product Space</div>
@@ -1334,9 +1409,10 @@
       </div>
     </div>
 
-    <!-- Claude 101 -->
     <div class="cert-card">
-      <div class="cert-badge-icon">🤖</div>
+      <div class="cert-badge-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
       <div class="cert-content">
         <h4>Certificate of Completion: Claude 101</h4>
         <div class="cert-issuer">Anthropic / AI Engineering</div>
@@ -1344,9 +1420,10 @@
       </div>
     </div>
 
-    <!-- Rice University -->
     <div class="cert-card">
-      <div class="cert-badge-icon">🤝</div>
+      <div class="cert-badge-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
       <div class="cert-content">
         <h4>Relationship Management</h4>
         <div class="cert-issuer">Rice University</div>
@@ -1354,19 +1431,21 @@
       </div>
     </div>
 
-    <!-- Univ of Colorado Boulder -->
     <div class="cert-card">
-      <div class="cert-badge-icon">🎯</div>
+      <div class="cert-badge-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      </div>
       <div class="cert-content">
-        <h4>Strategies for Effective Engagement &amp; Relationship Management</h4>
+        <h4>Effective Engagement &amp; Relationship Management</h4>
         <div class="cert-issuer">University of Colorado Boulder</div>
-        <p>Certification in client engagement, stakeholder management, and partnership strategy.</p>
+        <p>Client engagement, stakeholder management, and partnership strategy.</p>
       </div>
     </div>
 
-    <!-- Univ of Minnesota -->
     <div class="cert-card">
-      <div class="cert-badge-icon">👥</div>
+      <div class="cert-badge-icon">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      </div>
       <div class="cert-content">
         <h4>Recruiting, Hiring and Onboarding Employees</h4>
         <div class="cert-issuer">University of Minnesota</div>
@@ -1374,19 +1453,21 @@
       </div>
     </div>
 
-    <!-- Alison Marketing Analytics -->
     <div class="cert-card">
-      <div class="cert-badge-icon">📊</div>
+      <div class="cert-badge-icon">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+      </div>
       <div class="cert-content">
-        <h4>Marketing Analytics: Customer Value &amp; Promotion Strategy</h4>
+        <h4>Marketing Analytics: Customer Value &amp; Promotion</h4>
         <div class="cert-issuer">Alison</div>
         <p>Data-driven customer value modeling, marketing analytics, and strategy design.</p>
       </div>
     </div>
 
-    <!-- NISM Certifications -->
     <div class="cert-card">
-      <div class="cert-badge-icon">📈</div>
+      <div class="cert-badge-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
       <div class="cert-content">
         <h4>NISM Certifications (Financial Markets &amp; Securities)</h4>
         <div class="cert-issuer">National Institute of Securities Markets</div>
@@ -1394,9 +1475,10 @@
       </div>
     </div>
 
-    <!-- n8n Automation -->
     <div class="cert-card">
-      <div class="cert-badge-icon">⚡</div>
+      <div class="cert-badge-icon">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
       <div class="cert-content">
         <h4>Automate Your Work (n8n Automation)</h4>
         <div class="cert-issuer">No-Code &amp; Low-Code Automation</div>
@@ -1406,16 +1488,18 @@
   </div>
 </section>
 
-<!-- Skills Matrix Section -->
+<!-- ═══════════════════════════════════════
+     SKILLS
+     ═══════════════════════════════════════ -->
 <section id="skills">
   <div class="sec-head reveal">
-    <div class="eyebrow">✦ Capabilities</div>
+    <div class="eyebrow">// Capabilities</div>
     <h2>Core Skills &amp; Domain Expertise</h2>
   </div>
 
   <div class="skills-wrap reveal">
     <div class="skill-group">
-      <h4>🏢 HCM &amp; Payroll Tech</h4>
+      <h4>HCM &amp; Payroll Tech</h4>
       <div class="skill-chips">
         <span class="skill-chip">Lifion Platform</span>
         <span class="skill-chip">ADP Systems</span>
@@ -1430,7 +1514,7 @@
     </div>
 
     <div class="skill-group">
-      <h4>🚀 SaaS &amp; Product</h4>
+      <h4>SaaS &amp; Product</h4>
       <div class="skill-chips">
         <span class="skill-chip">PRD Writing</span>
         <span class="skill-chip">B2B SaaS Implementation</span>
@@ -1442,7 +1526,7 @@
     </div>
 
     <div class="skill-group">
-      <h4>🤖 AI &amp; Automation</h4>
+      <h4>AI &amp; Automation</h4>
       <div class="skill-chips">
         <span class="skill-chip">Claude &amp; Prompt Eng.</span>
         <span class="skill-chip">OpenAI &amp; Gemini AI</span>
@@ -1454,7 +1538,7 @@
     </div>
 
     <div class="skill-group">
-      <h4>📊 Business &amp; Analytics</h4>
+      <h4>Business &amp; Analytics</h4>
       <div class="skill-chips">
         <span class="skill-chip">Requirements Gathering</span>
         <span class="skill-chip">Process Optimization</span>
@@ -1466,30 +1550,32 @@
   </div>
 </section>
 
-<!-- Resume Section -->
+<!-- ═══════════════════════════════════════
+     RESUME / CONTACT
+     ═══════════════════════════════════════ -->
 <section id="resume">
   <div class="sec-head reveal">
-    <div class="eyebrow">✦ Official Credentials</div>
+    <div class="eyebrow">// Credentials</div>
     <h2>Resume &amp; Contact Details</h2>
   </div>
-  
+
   <div style="text-align:center; margin-bottom: 32px;" class="reveal">
-    <a href="Seikh_Imran_Resume.html" class="btn-primary" target="_blank">↓ View / Download Print-Ready Resume</a>
+    <a href="Seikh_Imran_Resume.html" class="btn-primary" target="_blank">&darr; View / Download Print-Ready Resume</a>
   </div>
-  
+
   <div class="resume-wrap reveal">
     <div class="resume-card">
       <div class="contact-row">
-        <span class="contact-pill">📧 seikhimranulminhaj@gmail.com</span>
-        <span class="contact-pill">📱 +91-7008044210</span>
-        <span class="contact-pill">📍 Hyderabad, India</span>
-        <a href="https://linkedin.com/in/seikh-imran-market-maven" target="_blank" class="contact-pill">🔗 LinkedIn Profile</a>
-        <a href="https://github.com/seikhimranul-portfolio" target="_blank" class="contact-pill">💻 GitHub Profile</a>
+        <span class="contact-pill">seikhimranulminhaj@gmail.com</span>
+        <span class="contact-pill">+91-7008044210</span>
+        <span class="contact-pill">Hyderabad, India</span>
+        <a href="https://linkedin.com/in/seikh-imran-market-maven" target="_blank" class="contact-pill">LinkedIn</a>
+        <a href="https://github.com/seikhimranul-portfolio" target="_blank" class="contact-pill">GitHub</a>
       </div>
 
       <div class="r-item">
-        <h4>Functional Consultant — ADP (UK Market Implementation)</h4>
-        <div class="r-meta">Apr 2026 – Present · UK HRIS &amp; Payroll</div>
+        <h4>Implementation Consultant &mdash; ADP (UK Market)</h4>
+        <div class="r-meta">Apr 2026 &ndash; Present // UK HRIS &amp; Payroll</div>
         <ul>
           <li>Returned to UK HRIS Implementation following successful completion of AU Market Pilot.</li>
           <li>Driving end-to-end HRIS implementations, complex payroll setup, and enterprise client onboarding.</li>
@@ -1497,17 +1583,17 @@
       </div>
 
       <div class="r-item">
-        <h4>Lifion Developer IC — ADP (Australia Market Pilot)</h4>
-        <div class="r-meta">Sep 2025 – Apr 2026 · Australia HCM &amp; Payroll Pilot</div>
+        <h4>Implementation Operation Consultant &mdash; ADP (AU Pilot)</h4>
+        <div class="r-meta">Sep 2025 &ndash; Apr 2026 // Australia HCM &amp; Payroll Pilot</div>
         <ul>
-          <li>Successfully piloted end-to-end HCM &amp; HRIS integration workflows for Australian payroll and superannuation rules.</li>
+          <li>Piloted end-to-end HCM &amp; HRIS integration workflows for Australian payroll and superannuation rules.</li>
           <li>Configured business rules in Siebel CRM and coordinated cross-functional engineering delivery.</li>
         </ul>
       </div>
 
       <div class="r-item">
-        <h4>Associate Functional Consultant — ADP (UK &amp; Ireland)</h4>
-        <div class="r-meta">Jul 2024 – Sep 2025 · UK Implementation</div>
+        <h4>Associate Implementation Consultant &mdash; ADP (UK &amp; Ireland)</h4>
+        <div class="r-meta">Jul 2024 &ndash; Sep 2025 // UK Implementation</div>
         <ul>
           <li>Managed end-to-end HRIS implementations and UK payroll processing for 7 enterprise clients with top-tier NPS.</li>
           <li>Streamlined implementation operations using custom n8n automation pipelines.</li>
@@ -1516,15 +1602,15 @@
 
       <div class="r-item">
         <h4>Recent Independent AI Products &amp; Agent Pipelines</h4>
-        <div class="r-meta">2025 – 2026</div>
+        <div class="r-meta">2025 &ndash; 2026</div>
         <ul>
-          <li>SehatAI (clinical decision support), FintLer (financial clarity engine), Intentio Stylist AI (2026), Autonomous n8n AI Agent Workflows, Lumenci AI Patent Assistant, and PayAI Validation Engine.</li>
+          <li>SehatAI (clinical decision support), FintLer (financial clarity engine), Intentio Stylist AI (2026), Autonomous n8n AI Agent Workflows, and PayAI Validation Engine.</li>
         </ul>
       </div>
 
       <div class="r-item">
         <h4>Education Summary</h4>
-        <div class="r-meta">MBA (2022–2024) · BCom (2019–2022)</div>
+        <div class="r-meta">MBA (2022-2024) // BCom (2019-2022)</div>
         <ul>
           <li>MBA in Marketing &amp; HR (Birla Global University) | BCom in Business Administration (Aligarh Muslim University)</li>
         </ul>
@@ -1533,24 +1619,24 @@
   </div>
 </section>
 
-<!-- Footer -->
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
 <footer>
-  <h2>Let's build intelligent HRIS solutions &amp; powerful AI products together.</h2>
-  <a href="mailto:seikhimranulminhaj@gmail.com" class="mail-btn">✉ Get in touch via Email</a>
-  
+  <h2>Let's build intelligent solutions &amp; powerful AI products together.</h2>
+  <a href="mailto:seikhimranulminhaj@gmail.com" class="mail-btn">Get in touch via Email &rarr;</a>
+
   <div class="socials">
     <a class="social" href="https://linkedin.com/in/seikh-imran-market-maven" target="_blank" title="LinkedIn">in</a>
     <a class="social" href="https://github.com/seikhimranul-portfolio" target="_blank" title="GitHub">GH</a>
-    <a class="social" href="https://seikhimranul-portfolio.github.io" target="_blank" title="Portfolio">🌐</a>
-    <a class="social" href="#" onclick="alert('Please provide your updated Notion URLs to link here!')" title="Notion Portfolio">📘</a>
-    <a class="social" href="#" onclick="alert('Please provide your updated Notion URLs to link here!')" title="Notion CV">📄</a>
-    <a class="social" href="https://fintlerai.netlify.app" target="_blank" title="FintLer">💰</a>
-    <a class="social" href="https://intetio.netlify.app" target="_blank" title="Intentio Stylist AI">👕</a>
+    <a class="social" href="https://seikhimranul-portfolio.github.io" target="_blank" title="Portfolio">W</a>
+    <a class="social" href="https://fintlerai.netlify.app" target="_blank" title="FintLer">F</a>
+    <a class="social" href="https://intetio.netlify.app" target="_blank" title="Intentio Stylist AI">I</a>
   </div>
-  
+
   <div class="bottom-bar">
-    <span>© 2026 Seikh Imran Ul Minhaj — End-to-End HRIS &amp; AI Builder</span>
-    <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</button>
+    <span>&copy; 2026 Seikh Imran Ul Minhaj</span>
+    <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top &uarr;</button>
   </div>
 </footer>
 
@@ -1566,7 +1652,7 @@
   const sectionIds = ['work','about','experience','education','certifications','resume'];
   const sections = sectionIds.map(id => document.getElementById(id));
   const links = document.querySelectorAll('.nav-link');
-  
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if(entry.isIntersecting){
@@ -1575,19 +1661,22 @@
         if(match) match.classList.add('active');
       }
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.2 });
   sections.forEach(s => s && io.observe(s));
 
-  // Reveal On Scroll Animation
+  // Staggered Reveal on Scroll (cascade delay)
   const revealIO = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach((entry) => {
       if(entry.isIntersecting){
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        entry.target.classList.add('visible');
         revealIO.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 5) * 60}ms`;
+    revealIO.observe(el);
+  });
 </script>
 
 </body>
